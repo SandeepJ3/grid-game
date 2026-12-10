@@ -18,7 +18,10 @@ export const state = {
     trap: null,
     highlightCells: [],
     highlightTimer: null,
-    pressurePlate: []
+    pressurePlate: [],
+    knife: null,
+    withKnife: false,
+    enemyAlive: true
 };
 
 export function resetState(level) {
@@ -50,4 +53,8 @@ export function resetState(level) {
     state.highlightCells = [];
     state.highlightTimer = null;
     state.pressurePlate = level.pressurePlate.map(item => ({ ...item }));
+    state.knife = { ...level.knife };
+    state.withKnife = false;
+    state.enemyAlive = true;
+
 }

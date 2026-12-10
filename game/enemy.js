@@ -85,5 +85,6 @@ export function moveEnemy() {
 
 export function isEnemyCaughtPlayer(){
     return ((state.player.row === state.enemy.row)&&
-            (state.player.col === state.enemy.col));
+            (state.player.col === state.enemy.col)&&
+            (state.enemyAlive));
 }

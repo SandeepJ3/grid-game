@@ -41,10 +41,13 @@ function handleMovement(rowChange, colChange) {
     if (moved) {
         updateGame(elements);
 
-        if (isEnemyCaughtPlayer()) {
+        if (isEnemyCaughtPlayer() && !state.withKnife) {
             showOverlay();
             playSound("lost");
-            console.log(state.player, state.enemy);
+            console.log(state.player, state.enemy, state.withKnife, state.enemyAlive);
+        }else if(isEnemyCaughtPlayer() && state.withKnife){
+            state.withKnife = false;
+            state.enemyAlive = false;
         }
     }
 }

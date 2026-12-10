@@ -53,6 +53,14 @@ export function drawGrid(grid) {
                 cell.classList.add("block");
             }
 
+            if (state.player.row === state.knife.row && 
+                state.player.col === state.knife.col 
+            ){
+                state.withKnife = true;
+                state.knife.row = -1;
+                state.knife.col = -1;
+            }
+
             if (row === state.player.row && col === state.player.col) {
                 cell.textContent = "🙂";
                 cell.classList.add("player");
@@ -62,6 +70,7 @@ export function drawGrid(grid) {
                 cell.classList.add("goal");
 
             } else if (
+                state.enemyAlive &&
                 state.enemy.row === row &&
                 state.enemy.col === col
             ) {
@@ -100,6 +109,10 @@ export function drawGrid(grid) {
                 if (val >= 0) {
                     cell.textContent = val;
                 }
+            } else if (
+                state.knife.row === row &&
+                state.knife.col === col ){
+                    cell.textContent = "🔪";
             }
 
             grid.appendChild(cell);
