@@ -60,6 +60,12 @@ export function drawGrid(grid) {
                 state.knife.row = -1;
                 state.knife.col = -1;
             }
+            if (state.player.row === state.gun.row && 
+                state.player.col === state.gun.col 
+            ){
+                state.gun.row = -1;
+                state.gun.col = -1;
+            }
 
             if (row === state.player.row && col === state.player.col) {
                 cell.textContent = "🙂";
@@ -113,6 +119,10 @@ export function drawGrid(grid) {
                 state.knife.row === row &&
                 state.knife.col === col ){
                     cell.textContent = "🔪";
+            } else if (
+                state.gun.row === row &&
+                state.gun.col === col ){
+                    cell.textContent = "🔫";
             }
 
             grid.appendChild(cell);

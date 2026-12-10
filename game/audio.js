@@ -7,7 +7,8 @@ const sounds = {
     jump: new Audio("game\\audio\\jump.mp3"),
     fall: new Audio("game\\audio\\fall.mp3"),
     win: new Audio("game\\audio\\win.mp3"),
-    lost: new Audio("game\\audio\\lost.mp3")
+    lost: new Audio("game\\audio\\lost.mp3"),
+    shoot: new Audio("game\\audio\\shoot.mp3"),
 };
 
 // Preload sounds

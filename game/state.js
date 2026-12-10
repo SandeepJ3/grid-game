@@ -21,7 +21,8 @@ export const state = {
     pressurePlate: [],
     knife: null,
     withKnife: false,
-    enemyAlive: true
+    enemyAlive: true,
+    gun: null
 };
 
 export function resetState(level) {
@@ -56,5 +57,7 @@ export function resetState(level) {
     state.knife = { ...level.knife };
     state.withKnife = false;
     state.enemyAlive = true;
-
+    state.gun = level.gun
+        ? { ...level.gun }
+        : null;
 }

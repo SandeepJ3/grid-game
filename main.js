@@ -8,6 +8,7 @@ import {
 import { state } from "./game/state.js";
 import { isEnemyCaughtPlayer } from "./game/enemy.js";
 import { playSound } from "./game/audio.js";
+import { shoot } from "./game/gun.js";
 
 export const elements = {
     grid: document.getElementById("grid"),
@@ -52,7 +53,7 @@ function handleMovement(rowChange, colChange) {
     }
 }
 
-// Keyboard controls
+// Keyboard movement controls
 document.addEventListener("keydown", function(event) {
 
     const key = event.key.toLowerCase();
@@ -63,6 +64,15 @@ document.addEventListener("keydown", function(event) {
         arrowleft: [0, -1],
         arrowright: [0, 1]
     };
+    const aim = { w: [-1, 0], s: [1, 0], a: [0, -1], d: [0, 1] };
+
+    if (key in aim) {
+        shoot(elements.grid, ...aim[key]);
+        playSound("shoot");
+        setTimeout(() => console.log("shooting"), 700);
+        return;
+    }
+
 
     if (!(key in directions)) return;
 

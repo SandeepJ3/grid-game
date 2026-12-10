@@ -18,7 +18,8 @@ export const levels = [
         ],
         traps: [],
         pressurePlate: [{row:1,col:5},{row:4,col:7}],
-        knife: {row:0, col:2}
+        knife: {row:0, col:2},
+        gun: {ammo: 1, row:0, col:1}
     },
     {
         size: 8,
@@ -38,6 +39,7 @@ export const levels = [
             {row:3,col:1},{row:3,col:7},{row:4,col:6},{row:7,col:0}
         ],
         pressurePlate: [{row:1,col:5},{row:4,col:7}],
-        knife: {row:0, col:2}
+        knife: {row:0, col:2},
+        gun: {ammo: 1, row:0, col:1}
     }
 ];

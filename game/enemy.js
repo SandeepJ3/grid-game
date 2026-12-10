@@ -44,9 +44,6 @@ function getNeighborCells() {
         }
     }
 
-    console.table(grid);
-
-
     let minDis = Number.MAX_VALUE , minRow = state.enemy.row , minCol = state.enemy.col ;
     let enemyRow = state.enemy.row , enemyCol = state.enemy.col ;
     for (const [x,y] of dxy){
